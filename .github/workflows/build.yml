@@ -8,7 +8,7 @@ jobs:
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
       - name: Compile to ASI
-        run: cl /LD /O2 Crosshair.cpp user32.lib gdiplus.lib /Fe:Crosshair.asi
+        run: cl /LD /O2 Crosshair.cpp user32.lib d3d11.lib d3dcompiler.lib /Fe:Crosshair.asi
       - name: Upload ASI
         uses: actions/upload-artifact@v4
         with:
