@@ -1,0 +1,16 @@
+name: Build ASI
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Compile to ASI
+        run: cl /LD /O2 Crosshair.cpp user32.lib gdiplus.lib /Fe:Crosshair.asi
+      - name: Upload ASI
+        uses: actions/upload-artifact@v4
+        with:
+          name: Crosshair-ASI
+          path: Crosshair.asi
